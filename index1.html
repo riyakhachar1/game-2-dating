@@ -1,0 +1,439 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:'Space Grotesk',sans-serif;background:#0a0a0a;color:#f0ede8;height:640px;width:100%;overflow:hidden;border-radius:16px}
+.screens{height:100%;transition:transform .45s cubic-bezier(.77,0,.18,1)}
+.screen{height:640px;width:100%;display:flex;flex-direction:column;overflow:hidden}
+.scr{flex:1;overflow-y:auto;padding:20px 20px 8px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0;flex-shrink:0}
+.nav-title{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:#f0ede8;letter-spacing:.04em}
+.gnum{font-family:'Space Mono',monospace;font-size:10px;color:#555}
+.gtag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.gtitle{font-size:24px;font-weight:700;line-height:1.05;margin-bottom:5px;color:#f0ede8}
+.gsub{font-size:12px;color:#666;line-height:1.5;margin-bottom:14px}
+.tline{height:2px;width:32px;margin-bottom:16px}
+select{background:#141414;border:1.5px solid #2a2a2a;color:#f0ede8;border-radius:8px;padding:9px 12px;font-family:'Space Grotesk',sans-serif;font-size:13px;width:100%;outline:none;margin-bottom:9px;-webkit-appearance:none;cursor:pointer}
+select:focus{border-color:#555}
+select option{background:#141414}
+input[type=text]{background:#141414;border:1.5px solid #2a2a2a;color:#f0ede8;border-radius:8px;padding:9px 12px;font-family:'Space Grotesk',sans-serif;font-size:13px;width:100%;outline:none;margin-bottom:9px}
+input[type=text]:focus{border-color:#555}
+input[type=range]{width:100%;margin:4px 0 2px;accent-color:#a070e8}
+.qlabel{font-size:10px;color:#555;font-family:'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.btn{display:block;width:100%;padding:11px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;border:none;border-radius:8px;cursor:pointer;text-align:center;text-transform:uppercase;transition:opacity .15s,transform .1s}
+.btn:hover{opacity:.85}
+.btn:active{transform:scale(.98)}
+.btn-w{background:#f0ede8;color:#0a0a0a}
+.btn-ol{background:transparent;color:#f0ede8;border:1.5px solid #2a2a2a}
+.btn-ol:hover{border-color:#555}
+.sbtns{display:flex;gap:8px;padding:8px 20px 12px;flex-shrink:0}
+.result-card{border-radius:10px;padding:16px;margin-top:10px}
+.result-type{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.result-name{font-size:20px;font-weight:700;margin-bottom:8px;line-height:1.1}
+.result-roast{font-size:13px;line-height:1.6;margin-bottom:8px}
+.result-redeem{font-size:12px;line-height:1.5;font-style:italic}
+.wx-card{border-radius:0 10px 10px 0;padding:14px 16px;margin-top:10px}
+.wx-section{margin-bottom:10px}
+.wx-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:3px}
+.wx-val{font-size:13px;color:#f0ede8;line-height:1.45}
+.alert-box{border-radius:8px;padding:12px 14px;margin-top:8px;border:1.5px solid}
+.wyr-card{background:#141414;border-radius:10px;padding:14px;margin-bottom:7px;border:1.5px solid #222;cursor:pointer;transition:border-color .12s,background .12s}
+.wyr-card:hover{border-color:#444}
+.wyr-card.chosen{border-color:#e84030;background:#1c0a08}
+.wyr-letter{font-family:'Space Mono',monospace;font-size:9px;color:#555;letter-spacing:.1em;margin-bottom:4px;text-transform:uppercase}
+.wyr-text{font-size:13px;color:#f0ede8;line-height:1.45;font-weight:500}
+.or-div{text-align:center;font-family:'Space Mono',monospace;font-size:10px;color:#2a2a2a;margin:2px 0;letter-spacing:.2em}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tile{border-radius:10px;padding:14px;cursor:pointer;border:1.5px solid #1e1e1e;transition:border-color .15s,background .15s;background:#111}
+.tile:hover{border-color:#444;background:#161616}
+.tile-num{font-family:'Space Mono',monospace;font-size:9px;color:#444;letter-spacing:.1em;margin-bottom:6px}
+.tile-name{font-size:13px;font-weight:700;color:#f0ede8;line-height:1.2;margin-bottom:3px}
+.tile-desc{font-size:10px;color:#555;line-height:1.4}
+.tile-bar{height:2px;border-radius:1px;width:24px;margin-bottom:8px}
+.surv-scenario{background:#141414;border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.surv-scenario-title{font-size:13px;font-weight:500;color:#f0ede8;margin-bottom:6px}
+.surv-tally{background:#141414;border-radius:10px;padding:14px;margin-top:10px}
+.surv-tally-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.surv-name{font-size:12px;font-weight:500;color:#f0ede8;width:80px;flex-shrink:0}
+.surv-bar-wrap{flex:1;height:4px;background:#222;border-radius:2px;overflow:hidden}
+.surv-bar-fill{height:100%;border-radius:2px;background:#e86040;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.surv-count{font-size:11px;color:#555;font-family:'Space Mono',monospace;width:24px;text-align:right}
+.crown-row{background:#1a1400;border:1.5px solid #3a2a00;border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.crown-label{font-size:9px;color:#e8c830;font-family:'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.crown-val{font-size:13px;color:#f0ede8;font-weight:500}
+.name-setup{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.name-num{font-family:'Space Mono',monospace;font-size:10px;color:#555;width:20px;flex-shrink:0}
+</style>
+
+<div class="app">
+<div class="screens" id="screens">
+
+<!-- SCREEN 0: LOBBY -->
+<div class="screen" style="background:#0a0a0a">
+  <div class="scr" style="display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+      <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;color:#333;text-transform:uppercase;margin-bottom:18px;margin-top:4px">pass the phone around.</div>
+      <div style="font-size:50px;font-weight:700;line-height:.92;margin-bottom:16px">WHO<br>ARE<br>YOU<br>THO</div>
+      <div style="height:2px;background:#f0ede8;width:44px;margin-bottom:16px"></div>
+      <div style="font-size:12px;color:#444;line-height:1.65;margin-bottom:24px">4 games. no filter.<br>for unexpected gatherings.</div>
+      <div class="tile-grid" id="lobby-tiles"></div>
+    </div>
+    <div style="font-family:'Space Mono',monospace;font-size:9px;color:#2a2a2a;letter-spacing:.05em;text-align:center;padding-bottom:2px">made by riya khachar (2027)</div>
+  </div>
+</div>
+
+<!-- SCREEN 1: COMFORT MEAL / DATING PERSONALITY -->
+<div class="screen" style="background:#0f0a00">
+  <div class="nav"><div class="nav-title">who are you tho</div><div class="gnum">01 / 04</div></div>
+  <div class="scr">
+    <div class="gtag">game 01 — comfort meal</div>
+    <div class="gtitle">Build your comfort meal.</div>
+    <div class="tline" style="background:#e8c830"></div>
+    <div class="gsub">Pick one from each round. We'll tell you exactly what kind of dater you are.</div>
+    <div class="qlabel">01 — breakfast</div>
+    <select id="g1q1"><option value="">pick one...</option><option>Pancakes</option><option>Breakfast Burrito</option><option>Avocado Toast</option><option>Black Coffee Only</option><option>Leftover Pizza</option></select>
+    <div class="qlabel">02 — late-night snack</div>
+    <select id="g1q2"><option value="">pick one...</option><option>Ice Cream</option><option>Chips</option><option>Instant Ramen</option><option>Whatever's in the fridge</option><option>I just go to sleep</option></select>
+    <div class="qlabel">03 — drink</div>
+    <select id="g1q3"><option value="">pick one...</option><option>Iced Coffee</option><option>Matcha</option><option>Water</option><option>Diet Coke</option><option>Wine</option></select>
+    <div class="qlabel">04 — breakup meal</div>
+    <select id="g1q4"><option value="">pick one...</option><option>McDonald's</option><option>Sushi</option><option>Pasta</option><option>Nothing, I lose appetite</option><option>Dessert first, emotions later</option></select>
+    <div class="qlabel">05 — dessert</div>
+    <select id="g1q5"><option value="">pick one...</option><option>Brownies</option><option>Crème Brûlée</option><option>Cheesecake</option><option>Cookie Dough</option><option>I'm not really a dessert person</option></select>
+    <div class="qlabel">06 — sunday meal</div>
+    <select id="g1q6"><option value="">pick one...</option><option>Brunch with friends</option><option>Homemade comfort food</option><option>Fancy dinner out</option><option>Takeout in bed</option><option>Meal prep and suffering</option></select>
+    <div id="g1-out"></div>
+    <button class="btn" style="background:#e8c830;color:#0a0a0a;margin-top:10px" onclick="calcMeal()">reveal my dating personality →</button>
+  </div>
+  <div class="sbtns">
+    <button class="btn btn-ol" style="flex:1" onclick="goTo(0)">← back</button>
+    <button class="btn btn-w" style="flex:1" onclick="goTo(2)">next →</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: WHO WOULD SURVIVE -->
+<div class="screen" style="background:#000d0a">
+  <div class="nav"><div class="nav-title">who are you tho</div><div class="gnum">02 / 04</div></div>
+  <div class="scr">
+    <div class="gtag">game 02 — who would survive</div>
+    <div class="gtitle">Most likely to...</div>
+    <div class="tline" style="background:#30c8a0"></div>
+    <div class="gsub">Add your players first. Then vote on who'd do each one.</div>
+    <div id="surv-setup">
+      <div class="qlabel">players (up to 6)</div>
+      <div id="surv-name-inputs"></div>
+      <button class="btn" style="background:#30c8a0;color:#0a0a0a;margin-bottom:10px" onclick="survStart()">start voting →</button>
+    </div>
+    <div id="surv-game" style="display:none"></div>
+    <div id="surv-results" style="display:none"></div>
+  </div>
+  <div class="sbtns">
+    <button class="btn btn-ol" style="flex:1" onclick="goTo(0)">← back</button>
+    <button class="btn btn-w" style="flex:1" onclick="goTo(3)">next →</button>
+  </div>
+</div>
+
+<!-- SCREEN 3: EMOTIONAL WEATHER REPORT -->
+<div class="screen" style="background:#080012">
+  <div class="nav"><div class="nav-title">who are you tho</div><div class="gnum">03 / 04</div></div>
+  <div class="scr">
+    <div class="gtag">game 03 — emotional weather report</div>
+    <div class="gtitle">Meteorologists have reviewed your bad decisions.</div>
+    <div class="tline" style="background:#a070e8"></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="btn btn-ol" id="wx-mode-self" onclick="setWxMode('self')" style="flex:1;font-size:10px">for myself</button>
+      <button class="btn btn-ol" id="wx-mode-friend" onclick="setWxMode('friend')" style="flex:1;font-size:10px">fill out for a friend</button>
+    </div>
+    <div id="wx-friend-label" style="display:none;font-size:11px;color:#a070e8;font-family:'Space Mono',monospace;letter-spacing:.08em;margin-bottom:10px;padding:8px 12px;border:1px solid #2a0a4a;border-radius:6px">FRIEND MODE — you are filling this out for someone else. be honest.</div>
+    <div class="qlabel">01 — current conditions</div>
+    <select id="wx1"><option value="">pick conditions...</option><option>Sunny but suspicious</option><option>Cloudy with mixed signals</option><option>Thunderstorms and bad decisions</option><option>Hurricane ex-texting season</option><option>Drought (no options whatsoever)</option><option>Heatwave (too many options, zero quality)</option><option>Foggy (confused and fully delusional)</option><option>Snowstorm (emotionally unavailable)</option></select>
+    <div class="qlabel">02 — emotional temperature</div>
+    <select id="wx2"><option value="">pick temperature...</option><option>Ice Cold</option><option>Room Temp</option><option>Warm but guarded</option><option>Hot and unstable</option><option>Literal wildfire</option></select>
+    <div class="qlabel">03 — chance of commitment</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <input type="range" id="wx3" min="0" max="100" value="42" step="1" oninput="document.getElementById('wx3val').textContent=this.value+'%'">
+      <span id="wx3val" style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:#a070e8;min-width:36px">42%</span>
+    </div>
+    <div class="qlabel">04 — biggest red flag</div>
+    <select id="wx4"><option value="">be honest...</option><option>Overthinking every text</option><option>Falling too fast</option><option>Staying way too long</option><option>Ghosting for peace</option><option>"I can fix them" syndrome</option><option>Dating purely for plot development</option></select>
+    <div class="qlabel">05 — extended forecast (optional)</div>
+    <input type="text" id="wx5" placeholder='e.g. "he liked my story but won't text me"' maxlength="100">
+    <div id="wx-out"></div>
+    <button class="btn" style="background:#a070e8;color:#f0ede8;margin-top:4px" onclick="genWeather()">generate my forecast →</button>
+  </div>
+  <div class="sbtns">
+    <button class="btn btn-ol" style="flex:1" onclick="goTo(0)">← back</button>
+    <button class="btn btn-w" style="flex:1" onclick="goTo(4)">next →</button>
+  </div>
+</div>
+
+<!-- SCREEN 4: WOULD YOU RATHER -->
+<div class="screen" style="background:#120000">
+  <div class="nav"><div class="nav-title">who are you tho</div><div class="gnum">04 / 04</div></div>
+  <div class="scr">
+    <div class="gtag">game 04 — unhinged would you rather</div>
+    <div class="gtitle">No right answers. Explain yourself anyway.</div>
+    <div class="tline" style="background:#e84030"></div>
+    <div class="gsub">Tap your pick. Justify it out loud. Group votes most chaotic answer.</div>
+    <div id="wyr-q"></div>
+    <button class="btn" style="background:#e84030;color:#f0ede8;margin-top:10px" onclick="nextWYR()">next question →</button>
+  </div>
+  <div class="sbtns">
+    <button class="btn btn-ol" style="flex:1" onclick="goTo(0)">← back</button>
+    <button class="btn btn-w" style="flex:1" onclick="goTo(0)">start over →</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+function goTo(n){document.getElementById('screens').style.transform=`translateY(-${n*640}px)`}
+
+const TILES=[
+  {n:'01',name:'Comfort Meal',desc:'reveals your dating personality',color:'#e8c830',screen:1},
+  {n:'02',name:'Who Would Survive',desc:'most likely to... vote on your crew',color:'#30c8a0',screen:2},
+  {n:'03',name:'Emotional Weather',desc:'meteorologists review your bad decisions',color:'#a070e8',screen:3},
+  {n:'04',name:'Would You Rather',desc:'unhinged. justify yourself.',color:'#e84030',screen:4},
+];
+const tg=document.getElementById('lobby-tiles');
+TILES.forEach(t=>{
+  const d=document.createElement('div');
+  d.className='tile';
+  d.innerHTML=`<div class="tile-bar" style="background:${t.color}"></div><div class="tile-num">${t.n}</div><div class="tile-name">${t.name}</div><div class="tile-desc">${t.desc}</div>`;
+  d.onclick=()=>goTo(t.screen);
+  tg.appendChild(d);
+});
+
+const MEAL_RESULTS=[
+  {name:'The "I\'m Fine" Texter',roast:'You say you\'re chill but your Notes app is 47 pages of unsent paragraphs. You fall fast, overthink faster, and somehow always attract people who "aren\'t ready for a relationship." Your situationships have situationships.',redeem:'But when you\'re in, you\'re fully in. That\'s actually rare. Someone will earn it.',color:'#e8c830',keys:['Avocado Toast','Matcha','Nothing, I lose appetite','I just go to sleep']},
+  {name:'The Chaos Romantic',roast:'You claim you want peace but consistently choose emotional warfare. Your type is "potential." You have confused intensity for intimacy at least four times this year. The situationship is a lifestyle choice at this point.',redeem:'You feel everything deeply and that\'s not a flaw. It just needs a worthy co-star.',color:'#e84030',keys:['Leftover Pizza','Diet Coke','Thunderstorms','Instant Ramen','Whatever\'s in the fridge']},
+  {name:'The Emotionally Unavailable Gym Rat',roast:'You process heartbreak through pre-workout and leg day. You use "I\'ve been busy" as an emotional state. Your love language is acts of service but only when it\'s convenient for your schedule.',redeem:'You show up when it matters. People just need to earn the calendar slot.',color:'#30c8a0',keys:['Black Coffee Only','Water','Meal prep and suffering','I just go to sleep','Chips']},
+  {name:'The Hopeless Romantic in Denial',roast:'You have a Pinterest board called "someday" and you will die before admitting it. You over-invest early, make excuses for red flags, and call it "seeing the best in people." The crème brûlée was a warning sign.',redeem:'Your optimism is genuinely magnetic. Just apply it to people who have already shown up.',color:'#a070e8',keys:['Pancakes','Wine','Brunch with friends','Crème Brûlée','Sushi']},
+  {name:'The Soft Launch Specialist',roast:'You never fully commit but you never fully leave either. You keep people in a warm holding pattern "just in case." Your Roman Empire is the person you almost dated in 2022.',redeem:'You\'re actually very self-aware. You just haven\'t met someone worth the public announcement yet.',color:'#e86040',keys:['Cheesecake','Iced Coffee','Takeout in bed','Dessert first, emotions later','Fancy dinner out']},
+  {name:'The Delusional Optimist',roast:'You are the definition of "he\'s not texting you back" but make it fashion. You interpret three-day silence as "they\'re probably just busy." You have given second chances to people who didn\'t deserve the first.',redeem:'The fact that you keep trying is actually heroic. Channel it somewhere that reciprocates.',color:'#f0997b',keys:['Cookie Dough','Ice Cream','Homemade comfort food','McDonald\'s','Breakfast Burrito']},
+];
+
+function calcMeal(){
+  const vals=[1,2,3,4,5,6].map(i=>document.getElementById(`g1q${i}`).value);
+  if(vals.some(v=>!v)){document.getElementById('g1-out').innerHTML='<div style="font-size:12px;color:#e8c830;margin-top:8px">answer all six first.</div>';return}
+  const combined=vals.join(' ');
+  let best=MEAL_RESULTS[Math.floor(Math.random()*MEAL_RESULTS.length)];
+  let bestScore=0;
+  MEAL_RESULTS.forEach(r=>{
+    const score=r.keys.filter(k=>combined.includes(k)).length;
+    if(score>bestScore){bestScore=score;best=r}
+  });
+  document.getElementById('g1-out').innerHTML=`
+    <div class="result-card" style="background:#141414;border-left:3px solid ${best.color};border-radius:0 10px 10px 0;margin-top:12px">
+      <div class="result-type" style="color:${best.color}">your dating personality</div>
+      <div class="result-name" style="color:${best.color}">${best.name}</div>
+      <div class="result-roast" style="color:#ccc">${best.roast}</div>
+      <div style="height:1px;background:#222;margin:8px 0"></div>
+      <div class="result-redeem" style="color:#666">${best.redeem}</div>
+    </div>`;
+}
+
+const SCENARIOS=[
+  'survive a zombie apocalypse',
+  'accidentally join a cult',
+  'become famous for something weird',
+  'cry at a dog commercial',
+  'get arrested for something stupid',
+  'start a pyramid scheme unironically',
+  'forget someone\'s name mid-conversation and just keep going',
+  'get personally offended by a font choice',
+  'go viral for the wrong reasons',
+  'accidentally text their ex at 2am',
+  'give unsolicited life advice to a stranger',
+  'show up to the wrong event and stay anyway',
+];
+
+let survPlayers=[];
+let survVotes={};
+let survStep=0;
+
+function survInitNames(){
+  const c=document.getElementById('surv-name-inputs');
+  c.innerHTML='';
+  for(let i=0;i<6;i++){
+    const row=document.createElement('div');
+    row.className='name-setup';
+    row.innerHTML=`<div class="name-num">${i+1}</div><input type="text" placeholder="player ${i+1} name${i<2?' (required)':' (optional)'}" id="sname${i}" style="flex:1;margin-bottom:0">`;
+    c.appendChild(row);
+  }
+}
+survInitNames();
+
+function survStart(){
+  const names=[];
+  for(let i=0;i<6;i++){const v=document.getElementById(`sname${i}`).value.trim();if(v)names.push(v)}
+  if(names.length<2){alert('add at least 2 players');return}
+  survPlayers=names;
+  survVotes={};
+  survStep=0;
+  document.getElementById('surv-setup').style.display='none';
+  renderSurvScenario();
+}
+
+function renderSurvScenario(){
+  const game=document.getElementById('surv-game');
+  const results=document.getElementById('surv-results');
+  results.style.display='none';
+  if(survStep>=SCENARIOS.length){showSurvResults();return}
+  game.style.display='block';
+  const s=SCENARIOS[survStep];
+  game.innerHTML=`
+    <div class="surv-scenario">
+      <div style="font-size:10px;color:#555;font-family:'Space Mono',monospace;letter-spacing:.1em;margin-bottom:6px">SCENARIO ${survStep+1} OF ${SCENARIOS.length}</div>
+      <div class="surv-scenario-title">most likely to... ${s}</div>
+      <div class="qlabel" style="margin-top:10px">who is it</div>
+      <select id="surv-pick"><option value="">vote...</option>${survPlayers.map(p=>`<option>${p}</option>`).join('')}</select>
+      <button class="btn" style="background:#30c8a0;color:#0a0a0a;margin-top:4px" onclick="survVote()">lock in vote →</button>
+    </div>
+    <div style="height:2px;background:#1a1a1a;border-radius:1px;margin-top:10px"><div style="height:100%;background:#30c8a0;border-radius:1px;width:${Math.round((survStep/SCENARIOS.length)*100)}%;transition:width .4s"></div></div>
+    <div style="font-size:10px;color:#444;font-family:'Space Mono',monospace;margin-top:4px">${survStep} of ${SCENARIOS.length} done</div>`;
+}
+
+function survVote(){
+  const pick=document.getElementById('surv-pick').value;
+  if(!pick)return;
+  survVotes[survStep]=pick;
+  survPlayers.forEach(p=>{});
+  survStep++;
+  renderSurvScenario();
+}
+
+function showSurvResults(){
+  document.getElementById('surv-game').style.display='none';
+  const res=document.getElementById('surv-results');
+  res.style.display='block';
+  const tally={};
+  survPlayers.forEach(p=>tally[p]=0);
+  Object.values(survVotes).forEach(v=>{if(tally[v]!==undefined)tally[v]++});
+  const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+  const max=sorted[0][1]||1;
+  const mvp=sorted[0][0];
+  const mostLikelyTo=Object.entries(survVotes).sort((a,b)=>b[0]-a[0]).filter(([,v])=>v===mvp).map(([i])=>SCENARIOS[parseInt(i)]);
+  res.innerHTML=`
+    <div style="font-size:10px;color:#555;font-family:'Space Mono',monospace;letter-spacing:.1em;margin-bottom:12px">RESULTS — ALL ${SCENARIOS.length} SCENARIOS VOTED</div>
+    <div class="surv-tally">
+      ${sorted.map(([name,count])=>`
+        <div class="surv-tally-row">
+          <div class="surv-name">${name}</div>
+          <div class="surv-bar-wrap"><div class="surv-bar-fill" style="width:${Math.round((count/max)*100)}%"></div></div>
+          <div class="surv-count">${count}</div>
+        </div>`).join('')}
+    </div>
+    <div class="crown-row" style="margin-top:12px">
+      <div class="crown-label">most likely to everything</div>
+      <div class="crown-val">${mvp} — voted for ${sorted[0][1]} scenario${sorted[0][1]===1?'':'s'}</div>
+      ${mostLikelyTo.length?`<div style="font-size:11px;color:#888;margin-top:4px">including: ${mostLikelyTo.slice(0,2).join(', ')}</div>`:''}
+    </div>
+    <button class="btn btn-ol" style="margin-top:10px" onclick="survReset()">play again →</button>`;
+}
+
+function survReset(){
+  survPlayers=[];survVotes={};survStep=0;
+  document.getElementById('surv-results').style.display='none';
+  document.getElementById('surv-game').style.display='none';
+  document.getElementById('surv-setup').style.display='block';
+  survInitNames();
+}
+
+let wxMode='self';
+function setWxMode(m){
+  wxMode=m;
+  document.getElementById('wx-friend-label').style.display=m==='friend'?'block':'none';
+  document.getElementById('wx-mode-self').style.borderColor=m==='self'?'#a070e8':'#2a2a2a';
+  document.getElementById('wx-mode-friend').style.borderColor=m==='friend'?'#a070e8':'#2a2a2a';
+}
+
+const WX_FORECASTS=[
+  "Monday: overanalyzing a 'k'. Tuesday: drafted four texts, sent none. Wednesday: brief clarity, immediately suspicious of it. Thursday: checking their location unnecessarily. Friday: situationship relapse. Weekend: telling everyone you're fine.",
+  "Monday: convincing yourself this is fine. Tuesday: it's not fine. Wednesday: manifesting. Thursday: manifesting harder. Friday: they posted a story. Saturday: full investigation. Sunday: reset, repeat.",
+  "Monday: emotional damage from a meme they sent. Tuesday: reading into the meme. Wednesday: the meme means nothing. Thursday: the meme means everything. Friday: unbothered era activated. Saturday: not unbothered.",
+  "Monday: peace. Tuesday: chaos. Wednesday: peace. Thursday: chaos. Friday: scheduling a breakdown for Sunday. Weekend: rescheduled.",
+];
+const WX_ADVICE=[
+  "Stop interpreting 'haha' as emotional intimacy.",
+  "The read receipts are not a personality test. Stop.",
+  "You cannot manifest someone into being emotionally available.",
+  "Their 'I've been busy' is a complete sentence. Let it be.",
+  "The situationship has no upward mobility. This is not a career.",
+  "Posting that story for one specific person and you know exactly who.",
+  "You do not need closure. You need to close the tab.",
+  "The talking stage is not a relationship. Please log off.",
+];
+const EX_ALERTS=[
+  "INCOMING EX DETECTED. Take shelter. Do not engage. Delete the thread.",
+  "EX STORM WARNING: Unexpected reappearance imminent. Lock your phone.",
+  "ALERT: Someone from your past is thinking about texting you. It will be inconvenient.",
+  "BREAKING: Ex sighted in the vicinity of your happiness. Evacuate immediately.",
+];
+const HIGH_RISK_FLAGS=['Hurricane ex-texting season','Falling too fast','Staying way too long','"I can fix them" syndrome'];
+
+function genWeather(){
+  const c=document.getElementById('wx1').value;
+  const t=document.getElementById('wx2').value;
+  const pct=document.getElementById('wx3').value;
+  const flag=document.getElementById('wx4').value;
+  const extra=document.getElementById('wx5').value.trim();
+  if(!c||!t||!flag){document.getElementById('wx-out').innerHTML='<div style="font-size:12px;color:#a070e8;margin-top:8px">fill in conditions, temperature, and red flag.</div>';return}
+  const isHighRisk=HIGH_RISK_FLAGS.some(f=>c.includes(f.split(' ')[0])||flag===f);
+  const exChance=isHighRisk?0.45:0.18;
+  const showEx=Math.random()<exChance;
+  const forecast=WX_FORECASTS[Math.floor(Math.random()*WX_FORECASTS.length)];
+  const advice=WX_ADVICE[Math.floor(Math.random()*WX_ADVICE.length)];
+  const exAlert=EX_ALERTS[Math.floor(Math.random()*EX_ALERTS.length)];
+  const friendPrefix=wxMode==='friend'?'<div style="font-size:9px;color:#a070e8;font-family:\'Space Mono\',monospace;letter-spacing:.1em;margin-bottom:8px">FILED BY A FRIEND — accuracy may be uncomfortably high</div>':'';
+  document.getElementById('wx-out').innerHTML=`
+    <div class="wx-card" style="background:#141414;border-left:3px solid #a070e8;margin-top:10px">
+      ${friendPrefix}
+      <div class="wx-section"><div class="wx-label" style="color:#a070e8">current conditions</div><div class="wx-val">${c}</div></div>
+      <div class="wx-section"><div class="wx-label" style="color:#a070e8">emotional temperature</div><div class="wx-val">${t}</div></div>
+      <div class="wx-section"><div class="wx-label" style="color:#a070e8">chance of commitment</div><div class="wx-val" style="font-size:22px;font-weight:700;font-family:'Space Mono',monospace;color:${parseInt(pct)<30?'#e84030':parseInt(pct)>70?'#30c8a0':'#e8c830'}">${pct}%</div></div>
+      <div class="wx-section"><div class="wx-label" style="color:#a070e8">active red flag</div><div class="wx-val">${flag}</div></div>
+      ${extra?`<div class="wx-section"><div class="wx-label" style="color:#a070e8">extended forecast</div><div class="wx-val" style="color:#888;font-style:italic">"${extra}"</div></div>`:''}
+      <div class="wx-section"><div class="wx-label" style="color:#a070e8">7-day forecast</div><div class="wx-val" style="font-size:12px;color:#888;line-height:1.6">${forecast}</div></div>
+      <div style="background:#1a0a2a;border:1px solid #3a1a5a;border-radius:6px;padding:10px 12px;margin-top:4px"><div class="wx-label" style="color:#a070e8">survival advice</div><div style="font-size:13px;color:#f0ede8;font-style:italic">${advice}</div></div>
+      ${showEx?`<div class="alert-box" style="background:#1a0000;border-color:#e84030;margin-top:8px"><div style="font-size:9px;color:#e84030;font-family:'Space Mono',monospace;letter-spacing:.12em;margin-bottom:4px">EX STORM WARNING</div><div style="font-size:12px;color:#f0ede8;line-height:1.5">${exAlert}</div></div>`:''}
+    </div>`;
+}
+
+const WYR=[
+  ["only speak in movie quotes for the rest of your life","only speak in song lyrics for the rest of your life"],
+  ["know every language but be terrible at small talk","be incredible at small talk but speak only one language"],
+  ["your friends see your full search history","your friends see your entire notes app"],
+  ["live where it's always 3pm on a Sunday","live where it's always 11pm on a Friday"],
+  ["have the confidence of someone who is definitely wrong","have the intelligence of someone who is always doubted"],
+  ["text everyone exactly what you think of them for one day","read everyone's texts about you for one day"],
+  ["be the main character but everyone else knows it","be a side character but you're the only one who knows"],
+  ["go back and fix your most embarrassing moment","skip past your next awkward situation entirely"],
+  ["only eat your favourite meal forever","never eat it again but everything else tastes incredible"],
+  ["be chronically early to everything","be exactly 7 minutes late to everything, always, forever"],
+  ["have a laugh that makes everyone around you laugh harder","have a laugh that makes everyone visibly uncomfortable"],
+  ["your villain arc — but extremely fashionable","your redemption arc — but painfully messy"],
+  ["always know when someone is lying to you","never be able to lie yourself, ever"],
+  ["find out your friends' honest first impression of you","find out what strangers assume about you in 10 seconds"],
+  ["be the funniest person in every room","be the most interesting person in every room"],
+  ["never be embarrassed again but lose your ability to feel pride","feel immense pride constantly but also constant embarrassment"],
+  ["have everyone know your biggest insecurity","have nobody know anything real about you at all"],
+];
+let wyrIdx=Math.floor(Math.random()*WYR.length);
+function renderWYR(){
+  const q=WYR[wyrIdx];
+  document.getElementById('wyr-q').innerHTML=`
+    <div class="wyr-card" id="wyr-a" onclick="pickWYR('A')"><div class="wyr-letter">Option A</div><div class="wyr-text">${q[0]}</div></div>
+    <div class="or-div">— or —</div>
+    <div class="wyr-card" id="wyr-b" onclick="pickWYR('B')"><div class="wyr-letter">Option B</div><div class="wyr-text">${q[1]}</div></div>`;
+}
+function pickWYR(c){
+  document.getElementById('wyr-a').className='wyr-card'+(c==='A'?' chosen':'');
+  document.getElementById('wyr-b').className='wyr-card'+(c==='B'?' chosen':'');
+}
+function nextWYR(){wyrIdx=(wyrIdx+1)%WYR.length;renderWYR()}
+
+renderWYR();
+setWxMode('self');
+</script>
